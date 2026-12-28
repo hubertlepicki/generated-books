@@ -1,0 +1,184 @@
+/* Generated Books — shared listening player styles.
+   Uses the book's own CSS variables (--bg, --fg, --muted, --accent, --rule) when present. */
+
+.gb-reader {
+  --gb-bg: var(--bg, #fbf8f2);
+  --gb-fg: var(--fg, #23201b);
+  --gb-muted: var(--muted, #5d564b);
+  --gb-accent: var(--accent, #8a3b12);
+  --gb-rule: var(--rule, #ddd3c2);
+  --gb-btn: rgba(138, 59, 18, 0.08);
+  --gb-hl: rgba(214, 150, 60, 0.20);
+  --gb-hl-saved: rgba(214, 150, 60, 0.10);
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--gb-bg);
+  color: var(--gb-fg);
+  border-top: 1px solid var(--gb-rule);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.10);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+@media (prefers-color-scheme: dark) {
+  .gb-reader {
+    --gb-btn: rgba(230, 160, 106, 0.14);
+    --gb-hl: rgba(230, 160, 106, 0.22);
+    --gb-hl-saved: rgba(230, 160, 106, 0.11);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+  }
+}
+.gb-reader *, .gb-reader *::before, .gb-reader *::after { box-sizing: border-box; }
+
+.gb-reader-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gb-reader-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  min-width: 0;
+}
+.gb-reader-section {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gb-reader-time { color: var(--gb-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gb-reader-note { color: var(--gb-accent); flex-basis: 100%; font-size: 0.85rem; }
+.gb-reader-note:empty { display: none; }
+
+.gb-reader-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.gb-reader-controls { flex-wrap: wrap; }
+
+.gb-reader button {
+  appearance: none;
+  border: 1px solid var(--gb-rule);
+  background: var(--gb-btn);
+  color: var(--gb-fg);
+  border-radius: 999px;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  flex: 0 0 auto;
+}
+.gb-reader button:hover { border-color: var(--gb-accent); }
+.gb-reader button:focus-visible,
+.gb-reader select:focus-visible,
+.gb-reader input:focus-visible,
+.gb-from-here:focus-visible { outline: 2px solid var(--gb-accent); outline-offset: 2px; }
+.gb-reader button:disabled { opacity: 0.45; cursor: default; }
+.gb-reader button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; display: block; }
+.gb-reader .gb-play {
+  background: var(--gb-accent);
+  border-color: var(--gb-accent);
+  color: var(--gb-bg);
+  min-width: 3rem;
+  height: 3rem;
+}
+.gb-reader .gb-play svg { width: 1.5rem; height: 1.5rem; }
+.gb-reader .gb-follow[aria-pressed="true"] { border-color: var(--gb-accent); color: var(--gb-accent); }
+.gb-reader .gb-follow[aria-pressed="false"] { opacity: 0.55; }
+
+.gb-reader input[type="range"] {
+  flex: 1 1 6rem;
+  min-width: 4rem;
+  accent-color: var(--gb-accent);
+  margin: 0 0.25rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.gb-reader-options { flex-wrap: wrap; gap: 0.4rem 0.75rem; }
+.gb-reader-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--gb-muted);
+  min-width: 0;
+}
+.gb-reader select {
+  font: inherit;
+  color: var(--gb-fg);
+  background: var(--gb-bg);
+  border: 1px solid var(--gb-rule);
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+  max-width: 16rem;
+  min-width: 0;
+}
+.gb-reader .gb-voice-label { flex: 1 1 12rem; }
+.gb-reader .gb-voice-label select { flex: 1 1 auto; max-width: 100%; }
+
+/* Highlight of the paragraph being read / the saved position */
+.gb-reading, .gb-saved {
+  border-radius: 4px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.gb-reading {
+  background-color: var(--gb-hl, rgba(214, 150, 60, 0.20));
+  box-shadow: 0 0 0 4px var(--gb-hl, rgba(214, 150, 60, 0.20));
+}
+.gb-saved {
+  background-color: var(--gb-hl-saved, rgba(214, 150, 60, 0.10));
+  box-shadow: 0 0 0 4px var(--gb-hl-saved, rgba(214, 150, 60, 0.10)), inset 3px 0 0 var(--accent, #8a3b12);
+}
+[data-gb-unit] { scroll-margin-top: 1.5rem; }
+
+/* Small "play from here" button shown next to a hovered / tapped paragraph */
+.gb-from-here {
+  position: absolute;
+  z-index: 999;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: 1px solid var(--accent, #8a3b12);
+  background: var(--bg, #fbf8f2);
+  color: var(--accent, #8a3b12);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+.gb-from-here.gb-visible { display: inline-flex; }
+.gb-from-here svg { width: 0.95rem; height: 0.95rem; fill: currentColor; margin-left: 2px; }
+
+@media (max-width: 560px) {
+  .gb-reader { font-size: 0.85rem; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .gb-reader-controls { justify-content: center; }
+  .gb-reader button { min-width: 2.35rem; height: 2.35rem; }
+  .gb-reader .gb-play { min-width: 2.8rem; height: 2.8rem; }
+  .gb-reader input[type="range"] { order: 10; flex-basis: 100%; margin: 0.1rem 0 0; }
+  .gb-reader select { max-width: 12rem; }
+}
+
+@media print {
+  .gb-reader, .gb-from-here { display: none !important; }
+}
